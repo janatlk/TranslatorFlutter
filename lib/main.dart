@@ -1176,21 +1176,12 @@ class _TranslatorPageState extends State<TranslatorPage> {
       final temp = _selectedFromLang;
       _selectedFromLang = _selectedToLang;
       _selectedToLang = temp;
-
-      final tempText = _fromController.text;
-      _fromController.text = _toController.text;
-      _toController.text = tempText;
-      _translatedText = _toController.text.isNotEmpty
-          ? _mockTranslate(_toController.text, _selectedFromLang, _selectedToLang)
-          : '';
-      _isTranslated = _toController.text.isNotEmpty;
     });
   }
 
   void _clearText() {
     setState(() {
       _fromController.clear();
-      _toController.clear();
       _translatedText = '';
       _isTranslated = false;
     });
